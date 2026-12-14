@@ -1,0 +1,506 @@
+{
+  "menu": {
+    "sections-and-gates": {
+      "php": {
+        "items": [
+          {
+            "key": "visible",
+            "text": "Visible",
+            "url": "reports/weekly",
+            "can": [
+              "edit-reports",
+              "see-reports"
+            ],
+            "model": [
+              41
+            ],
+            "href": "https://dashboard.test/reports/weekly",
+            "active": true,
+            "class": "active"
+          },
+          {
+            "key": "nav-left",
+            "text": "Navbar left",
+            "topnav": true,
+            "url": "left",
+            "href": "https://dashboard.test/left",
+            "active": false,
+            "class": ""
+          },
+          {
+            "key": "nav-right",
+            "text": "Navbar right",
+            "topnav_right": true,
+            "url": "right",
+            "href": "https://dashboard.test/right",
+            "active": false,
+            "class": ""
+          },
+          {
+            "key": "nav-user",
+            "text": "User",
+            "topnav_user": true,
+            "url": "profile",
+            "href": "https://dashboard.test/profile",
+            "active": false,
+            "class": ""
+          },
+          {
+            "key": "data",
+            "text": "Attrs",
+            "data": {
+              "counter": 42,
+              "quote": "a \"b\" & c",
+              "flag": true,
+              "none": null,
+              "list": [
+                1,
+                2
+              ]
+            },
+            "href": "#",
+            "active": false,
+            "class": "",
+            "data-compiled": "data-counter=\"42\" data-quote=\"a &quot;b&quot; &amp; c\" data-flag=\"1\" data-none=\"\""
+          }
+        ],
+        "sections": {
+          "sidebar": [
+            "visible"
+          ],
+          "navbar-left": [
+            "visible",
+            "nav-left"
+          ],
+          "navbar-right": [
+            "nav-right"
+          ],
+          "navbar-user": [
+            "nav-user"
+          ]
+        }
+      },
+      "go": {
+        "items": [
+          {
+            "active": true,
+            "can": [
+              "edit-reports",
+              "see-reports"
+            ],
+            "class": "active",
+            "href": "https://dashboard.test/reports/weekly",
+            "key": "visible",
+            "model": [
+              41
+            ],
+            "text": "Visible",
+            "url": "reports/weekly"
+          },
+          {
+            "active": false,
+            "class": "",
+            "href": "https://dashboard.test/left",
+            "key": "nav-left",
+            "text": "Navbar left",
+            "topnav": true,
+            "url": "left"
+          },
+          {
+            "active": false,
+            "class": "",
+            "href": "https://dashboard.test/right",
+            "key": "nav-right",
+            "text": "Navbar right",
+            "topnav_right": true,
+            "url": "right"
+          },
+          {
+            "active": false,
+            "class": "",
+            "href": "https://dashboard.test/profile",
+            "key": "nav-user",
+            "text": "User",
+            "topnav_user": true,
+            "url": "profile"
+          },
+          {
+            "active": false,
+            "class": "",
+            "data": {
+              "counter": 42,
+              "flag": true,
+              "list": [
+                1,
+                2
+              ],
+              "none": null,
+              "quote": "a \"b\" & c"
+            },
+            "data-compiled": "data-counter=\"42\" data-flag=\"1\" data-none=\"\" data-quote=\"a &#34;b&#34; &amp; c\"",
+            "href": "#",
+            "key": "data",
+            "text": "Attrs"
+          }
+        ],
+        "sections": {
+          "navbar-left": [
+            "visible",
+            "nav-left"
+          ],
+          "navbar-right": [
+            "nav-right"
+          ],
+          "navbar-user": [
+            "nav-user"
+          ],
+          "sidebar": [
+            "visible"
+          ]
+        }
+      }
+    }
+  },
+  "plugins": {
+    "inherit-active": {
+      "php": {
+        "css": [
+          "<link rel=\"stylesheet\" href=\"//assets.test/base-4.10.css\">",
+          "<link rel=\"stylesheet\" href=\"https://assets.test/last.css\">"
+        ],
+        "js": [
+          "<script src=\"https://dashboard.test/plugins/local.js\"  defer>",
+          "<script src=\"https://assets.test/second.js\">"
+        ]
+      },
+      "go": {
+        "css": [
+          "<link rel=\"stylesheet\" href=\"https://assets.test/base-4.10.css\">",
+          "<link rel=\"stylesheet\" href=\"https://assets.test/last.css\">"
+        ],
+        "js": [
+          "<script src=\"https://dashboard.test/plugins/local.js\" defer>",
+          "<script src=\"https://assets.test/second.js\">"
+        ]
+      }
+    },
+    "space-enables-inactive": {
+      "php": {
+        "css": [
+          "<link rel=\"stylesheet\" href=\"//assets.test/rtl-4.10.css\">",
+          "<link rel=\"stylesheet\" href=\"https://assets.test/last.css\">"
+        ],
+        "js": [
+          "<script src=\"https://dashboard.test/plugins/local.js\"  defer>",
+          "<script src=\"https://assets.test/second.js\">"
+        ]
+      },
+      "go": {
+        "css": [
+          "<link rel=\"stylesheet\" href=\"https://assets.test/rtl-4.10.css\">",
+          "<link rel=\"stylesheet\" href=\"https://assets.test/last.css\">"
+        ],
+        "js": [
+          "<script src=\"https://dashboard.test/plugins/local.js\" defer>",
+          "<script src=\"https://assets.test/second.js\">"
+        ]
+      }
+    },
+    "truthy-enables-inactive": {
+      "php": {
+        "css": [
+          "<link rel=\"stylesheet\" href=\"//assets.test/base-4.10.css\">",
+          "<link rel=\"stylesheet\" href=\"https://assets.test/last.css\">"
+        ],
+        "js": [
+          "<script src=\"https://dashboard.test/plugins/local.js\"  defer>",
+          "<script src=\"https://assets.test/second.js\">"
+        ]
+      },
+      "go": {
+        "css": [
+          "<link rel=\"stylesheet\" href=\"https://assets.test/base-4.10.css\">",
+          "<link rel=\"stylesheet\" href=\"https://assets.test/last.css\">"
+        ],
+        "js": [
+          "<script src=\"https://dashboard.test/plugins/local.js\" defer>",
+          "<script src=\"https://assets.test/second.js\">"
+        ]
+      }
+    }
+  },
+  "auth": {
+    "login": {
+      "php": {
+        "body": "login-page bg-body-secondary",
+        "form": {
+          "action": "https://dashboard.test/login",
+          "method": "post",
+          "inputs": [
+            {
+              "name": "_token",
+              "type": "hidden"
+            },
+            {
+              "name": "email",
+              "type": "email"
+            },
+            {
+              "name": "password",
+              "type": "password"
+            },
+            {
+              "name": "remember",
+              "type": "checkbox"
+            }
+          ]
+        }
+      },
+      "go": {
+        "body": "login-page bg-body-secondary",
+        "form": {
+          "action": "/login",
+          "inputs": [
+            {
+              "name": "_token",
+              "type": "hidden"
+            },
+            {
+              "name": "email",
+              "type": "email"
+            },
+            {
+              "name": "password",
+              "type": "password"
+            },
+            {
+              "name": "remember",
+              "type": "checkbox"
+            }
+          ],
+          "method": "post"
+        }
+      }
+    },
+    "registration": {
+      "php": {
+        "body": "register-page bg-body-secondary",
+        "form": {
+          "action": "https://dashboard.test/register",
+          "method": "post",
+          "inputs": [
+            {
+              "name": "_token",
+              "type": "hidden"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "email",
+              "type": "email"
+            },
+            {
+              "name": "password",
+              "type": "password"
+            },
+            {
+              "name": "password_confirmation",
+              "type": "password"
+            }
+          ]
+        }
+      },
+      "go": {
+        "body": "register-page bg-body-secondary",
+        "form": {
+          "action": "/register",
+          "inputs": [
+            {
+              "name": "_token",
+              "type": "hidden"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "email",
+              "type": "email"
+            },
+            {
+              "name": "password",
+              "type": "password"
+            },
+            {
+              "name": "password_confirmation",
+              "type": "password"
+            }
+          ],
+          "method": "post"
+        }
+      }
+    },
+    "request-reset": {
+      "php": {
+        "body": "login-page bg-body-secondary",
+        "form": {
+          "action": "https://dashboard.test/password/email",
+          "method": "post",
+          "inputs": [
+            {
+              "name": "_token",
+              "type": "hidden"
+            },
+            {
+              "name": "email",
+              "type": "email"
+            }
+          ]
+        }
+      },
+      "go": {
+        "body": "login-page bg-body-secondary",
+        "form": {
+          "action": "/password/email",
+          "inputs": [
+            {
+              "name": "_token",
+              "type": "hidden"
+            },
+            {
+              "name": "email",
+              "type": "email"
+            }
+          ],
+          "method": "post"
+        }
+      }
+    },
+    "reset-password": {
+      "php": {
+        "body": "login-page bg-body-secondary",
+        "form": {
+          "action": "https://dashboard.test/password/reset",
+          "method": "post",
+          "inputs": [
+            {
+              "name": "_token",
+              "type": "hidden"
+            },
+            {
+              "name": "token",
+              "type": "hidden"
+            },
+            {
+              "name": "email",
+              "type": "email"
+            },
+            {
+              "name": "password",
+              "type": "password"
+            },
+            {
+              "name": "password_confirmation",
+              "type": "password"
+            }
+          ]
+        }
+      },
+      "go": {
+        "body": "login-page bg-body-secondary",
+        "form": {
+          "action": "/password/reset",
+          "inputs": [
+            {
+              "name": "_token",
+              "type": "hidden"
+            },
+            {
+              "name": "token",
+              "type": "hidden"
+            },
+            {
+              "name": "email",
+              "type": "email"
+            },
+            {
+              "name": "password",
+              "type": "password"
+            },
+            {
+              "name": "password_confirmation",
+              "type": "password"
+            }
+          ],
+          "method": "post"
+        }
+      }
+    },
+    "confirm-password": {
+      "php": {
+        "body": "lockscreen bg-body-secondary",
+        "form": {
+          "action": "https://dashboard.test/password/confirm",
+          "method": "post",
+          "inputs": [
+            {
+              "name": "_token",
+              "type": "hidden"
+            },
+            {
+              "name": "password",
+              "type": "password"
+            }
+          ]
+        }
+      },
+      "go": {
+        "body": "lockscreen bg-body-secondary",
+        "form": {
+          "action": "/password/confirm",
+          "inputs": [
+            {
+              "name": "_token",
+              "type": "hidden"
+            },
+            {
+              "name": "password",
+              "type": "password"
+            }
+          ],
+          "method": "post"
+        }
+      }
+    },
+    "verify-email": {
+      "php": {
+        "body": "login-page bg-body-secondary",
+        "form": {
+          "action": "https://dashboard.test/email/resend",
+          "method": "post",
+          "inputs": [
+            {
+              "name": "_token",
+              "type": "hidden"
+            }
+          ]
+        }
+      },
+      "go": {
+        "body": "login-page bg-body-secondary",
+        "form": {
+          "action": "/email/resend",
+          "inputs": [
+            {
+              "name": "_token",
+              "type": "hidden"
+            }
+          ],
+          "method": "post"
+        }
+      }
+    }
+  }
+}

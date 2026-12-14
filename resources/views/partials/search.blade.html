@@ -1,0 +1,11 @@
+@let(action := adminlte_search_action(item.Href))
+@if(action != '')
+  @let(post := item.Search.Method == 'post')
+  @if(!post || item.Search.CSRF != '')
+    <form class="d-flex" role="search" action="{{ action }}" method="{{ post ? 'post' : 'get' }}">
+      @if(post)<input type="hidden" name="_token" value="{{ item.Search.CSRF }}">@endif
+      <input class="form-control" type="search" name="{{ item.Search.InputName }}" aria-label="{{ item.Search.Placeholder }}" placeholder="{{ item.Search.Placeholder }}">
+      <button class="btn btn-outline-secondary" type="submit">{{ item.Search.Placeholder }}</button>
+    </form>
+  @endif
+@endif

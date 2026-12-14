@@ -1,0 +1,7 @@
+<div class="brand-link">
+  @let(src := adminlte_url(logo_url ?? ''))
+  @if(src != '')
+    <img src="{{ src }}" alt="{{ logo_alt ?? '' }}" class="brand-image opacity-75 shadow">
+  @endif
+  <span class="brand-text fw-light">{{ brand ?? 'AdminLTE' }}</span>
+</div>

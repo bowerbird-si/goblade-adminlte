@@ -1,0 +1,15 @@
+<aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark" @if((layout.SidebarBreakpoint ?? 0) > 0) data-sidebar-breakpoint="{{ layout.SidebarBreakpoint }}"@endif>
+  <div class="sidebar-brand">
+    @include('adminlte::partials.brand')
+  </div>
+  <div class="sidebar-wrapper">
+    <nav id="navigation" tabindex="-1" aria-label="{{ sidebar_label ?? 'Sidebar' }}">
+      <ul class="{{ layout.SidebarNavClasses }}" data-lte-toggle="treeview" role="list">
+        @foreach(item in menu?.sidebar ?? [])
+          @include('adminlte::partials.menu-item', { item: item })
+        @endforeach
+        @yield('sidebar')
+      </ul>
+    </nav>
+  </div>
+</aside>

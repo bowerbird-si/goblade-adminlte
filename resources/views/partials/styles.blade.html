@@ -1,0 +1,4 @@
+@foreach(asset in assets)
+  @let(href := adminlte_manifest_url(asset.URL, asset.Integrity, asset.CrossOrigin))
+  @if(href != '')<link rel="stylesheet" href="{{ href }}"{{ adminlte_metadata(asset.Integrity, asset.CrossOrigin) }}>@endif
+@endforeach

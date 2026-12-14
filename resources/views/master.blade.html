@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="{{ layout.Locale }}"@if(layout.RTL) dir="rtl"@endif @if(layout.Theme != '') data-bs-theme="{{ layout.Theme }}"@endif data-lte-color-mode="off"@if(layout.PalettePrimary != '') data-lte-primary="{{ layout.PalettePrimary }}"@endif @if(layout.PaletteContrast != '') data-lte-contrast="{{ layout.PaletteContrast }}"@endif @if(layout.Print != '') data-lte-print="{{ layout.Print }}"@endif>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  @if((adminlte_csrf_token ?? '') != '')<meta name="csrf-token" content="{{ adminlte_csrf_token }}">@endif
+  <title>{{ title_prefix ?? '' }}@yield('title', title_default ?? 'AdminLTE 4'){{ title_postfix ?? '' }}</title>
+  @let(theme_url := adminlte_asset_url(theme_init_url ?? ''))
+  @if(theme_url != '')<script src="{{ theme_url }}"></script>@endif
+  @let(css_url := adminlte_asset_url(stylesheet_url ?? ''))
+  @if(css_url != '')<link rel="stylesheet" href="{{ css_url }}">@endif
+  @include('adminlte::partials.styles', {assets: core_assets?.CSS ?? []})
+  @include('adminlte::partials.styles', {assets: plugin_assets?.CSS ?? []})
+  @yield('adminlte_css')
+</head>
+<body class="{{ adminlte_body_class(adminlte_auth_form ?? nil, layout.BodyClasses) }}">
+  @if(theme_url != '' && (preloader_text ?? '') != '')
+    <div data-adminlte-preloader role="status" class="p-3">{{ preloader_text }}</div>
+  @endif
+  @yield('body')
+  @let(js_url := adminlte_asset_url(script_url ?? ''))
+  @if(js_url != '')<script src="{{ js_url }}" defer></script>@endif
+  @include('adminlte::partials.scripts', {assets: core_assets?.JS ?? []})
+  @include('adminlte::partials.scripts', {assets: plugin_assets?.JS ?? []})
+  @yield('adminlte_js')
+</body>
+</html>

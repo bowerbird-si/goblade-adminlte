@@ -17,100 +17,114 @@ source = "github.com/bowerbird-si/oxblade-adminlte@ef0469a950c34a1e5afd2c5ae5d8e
 path = "testdata/conformance"
 
 [parity]
-level = "partial"
+level = "core"
 verified = 2026-12-14
 
-# The ability rows come from the owner: `scripts/kit parity sync` adds them as planned rows. Set each
-# row's status and tests for this port; the ids stay the owner's.
+# The ability IDs come from the fixture owner. The statuses describe the Go port.
 
 [[ability]]
 id = "layout-document-shell"
 upstream = "layout document shell"
-status = "planned"
+status = "diverged"
+reason = "The shell uses explicit application data and an external theme initializer."
 core = true
 
 [[ability]]
 id = "layout-page-layout"
 upstream = "layout page layout"
-status = "planned"
+status = "diverged"
+reason = "The Go page implements slots, navbar, sidebar, content and footer. Default widgets, right offcanvas and iframe mode are deferred."
 core = true
 
 [[ability]]
 id = "layout-layout-tokens"
 upstream = "layout layout tokens"
-status = "planned"
+status = "covered"
+tests = ["conformance_test.go::TestPHPLayout"]
 core = true
 
 [[ability]]
 id = "layout-body-classes"
 upstream = "layout body classes"
-status = "planned"
+status = "covered"
+tests = ["conformance_test.go::TestPHPLayout"]
 core = true
 
 [[ability]]
 id = "layout-sidebar-breakpoints"
 upstream = "layout sidebar breakpoints"
-status = "planned"
+status = "covered"
+tests = ["views_test.go::TestSidebarBreakpoints"]
 core = true
 
 [[ability]]
 id = "layout-topnav-container"
 upstream = "layout topnav container"
-status = "planned"
+status = "covered"
+tests = ["views_test.go::TestDashboardSlotsAndOverrides"]
 core = true
 
 [[ability]]
 id = "layout-footer"
 upstream = "layout footer"
-status = "planned"
+status = "covered"
+tests = ["views_test.go::TestDashboardSlotsAndOverrides"]
 core = true
 
 [[ability]]
 id = "layout-content-slots"
 upstream = "layout content slots"
-status = "planned"
+status = "covered"
+tests = ["views_test.go::TestDashboardSlotsAndOverrides"]
 core = true
 
 [[ability]]
 id = "layout-navbar-slots"
 upstream = "layout navbar slots"
-status = "planned"
+status = "diverged"
+reason = "Navbar slots and basic dropdown menus render; nested groups use keyboard-accessible disclosures instead of PHP floating submenus."
 core = true
 
 [[ability]]
 id = "layout-skip-links"
 upstream = "layout skip links"
-status = "planned"
+status = "covered"
+tests = ["views_test.go::TestDashboardSlotsAndOverrides"]
 core = true
 
 [[ability]]
 id = "layout-app-view-overrides"
 upstream = "layout app view overrides"
-status = "planned"
+status = "covered"
+tests = ["views_test.go::TestDashboardSlotsAndOverrides"]
 core = true
 
 [[ability]]
 id = "layout-css-js-stacks"
 upstream = "layout css js stacks"
-status = "planned"
+status = "covered"
+tests = ["views_test.go::TestDashboardSlotsAndOverrides"]
 core = true
 
 [[ability]]
 id = "layout-color-mode-no-flash"
 upstream = "layout color mode no flash"
-status = "planned"
+status = "diverged"
+reason = "Static authored or OS color mode replaces browser-storage and server persistence."
 core = true
 
 [[ability]]
 id = "layout-brand-image"
 upstream = "layout brand image"
-status = "planned"
+status = "covered"
+tests = ["views_test.go::TestViewEscaping"]
 core = false
 
 [[ability]]
 id = "layout-initial-preloader"
 upstream = "layout initial preloader"
-status = "planned"
+status = "diverged"
+reason = "A plain-text loading status is shown with the theme initializer. PHP custom and full-screen preloader views are deferred."
 core = false
 
 [[ability]]
@@ -134,7 +148,8 @@ core = false
 [[ability]]
 id = "layout-auth-csrf"
 upstream = "layout auth csrf"
-status = "planned"
+status = "covered"
+tests = ["views_test.go::TestViewEscaping"]
 core = false
 
 [[ability]]
@@ -152,115 +167,134 @@ core = false
 [[ability]]
 id = "menu-section-routing"
 upstream = "menu section routing"
-status = "planned"
+status = "covered"
+tests = ["conformance_test.go::TestPHPMenu"]
 core = true
 
 [[ability]]
 id = "menu-active-check"
 upstream = "menu active check"
-status = "planned"
+status = "diverged"
+reason = "The Go regular expression engine supports common active patterns and excludes PCRE-only constructs."
 core = true
 
 [[ability]]
 id = "menu-builder-key-lookup"
 upstream = "menu builder key lookup"
-status = "planned"
+status = "covered"
+tests = ["menu_test.go::TestMenuEdits"]
 core = true
 
 [[ability]]
 id = "menu-builder-add"
 upstream = "menu builder add"
-status = "planned"
+status = "covered"
+tests = ["menu_test.go::TestMenuEdits"]
 core = true
 
 [[ability]]
 id = "menu-builder-add-before"
 upstream = "menu builder add before"
-status = "planned"
+status = "covered"
+tests = ["conformance_test.go::TestPHPMenu"]
 core = true
 
 [[ability]]
 id = "menu-builder-add-after"
 upstream = "menu builder add after"
-status = "planned"
+status = "covered"
+tests = ["conformance_test.go::TestPHPMenu"]
 core = true
 
 [[ability]]
 id = "menu-builder-add-in"
 upstream = "menu builder add in"
-status = "planned"
+status = "covered"
+tests = ["conformance_test.go::TestPHPMenu"]
 core = true
 
 [[ability]]
 id = "menu-builder-remove"
 upstream = "menu builder remove"
-status = "planned"
+status = "covered"
+tests = ["conformance_test.go::TestPHPMenu"]
 core = true
 
 [[ability]]
 id = "menu-gate-filter"
 upstream = "menu gate filter"
-status = "planned"
+status = "diverged"
+reason = "The application supplies request-local authorization callbacks. Missing or failed authorization hides the restricted item."
 core = true
 
 [[ability]]
 id = "menu-href-filter"
 upstream = "menu href filter"
-status = "planned"
+status = "diverged"
+reason = "Menu links accept HTTP(S) URLs, rooted paths, and fragments; unavailable routes and all other URL forms fall back to #."
 core = true
 
 [[ability]]
 id = "menu-active-filter"
 upstream = "menu active filter"
-status = "planned"
+status = "covered"
+tests = ["conformance_test.go::TestPHPMenu"]
 core = true
 
 [[ability]]
 id = "menu-classes-filter"
 upstream = "menu classes filter"
-status = "planned"
+status = "covered"
+tests = ["conformance_test.go::TestPHPMenu"]
 core = true
 
 [[ability]]
 id = "menu-data-filter"
 upstream = "menu data filter"
-status = "planned"
+status = "diverged"
+reason = "Scalar values use PHP text conversion. The Go templates validate attribute names and emit attributes in sorted order with Go HTML escaping."
 core = true
 
 [[ability]]
 id = "menu-lang-filter"
 upstream = "menu lang filter"
-status = "planned"
+status = "diverged"
+reason = "The app supplies request-local plain-text translation. PHP translation arrays and implicit namespaces are not ported."
 core = true
 
 [[ability]]
 id = "menu-building-menu-event"
 upstream = "menu building menu event"
-status = "planned"
+status = "diverged"
+reason = "The Go menu reads typed declarations or PHP-shaped JSON. Applications compile it per request and edit declarations directly instead of dispatching BuildingMenu."
 core = false
 
 [[ability]]
 id = "menu-custom-filters"
 upstream = "menu custom filters"
-status = "planned"
+status = "diverged"
+reason = "Go functions transform menu declarations. The standard pipeline uses a fixed order and enforces authorization before and after custom filters."
 core = false
 
 [[ability]]
 id = "menu-search-filter"
 upstream = "menu search filter"
-status = "planned"
+status = "diverged"
+reason = "Custom GET and POST search forms accept same-origin actions. POST requires a CSRF token. Client-side sidebar menu search is deferred."
 core = false
 
 [[ability]]
 id = "menu-sidebar-search"
 upstream = "menu sidebar search"
-status = "planned"
+status = "diverged"
+reason = "Custom GET and POST search forms accept same-origin actions. POST requires a CSRF token. Client-side sidebar menu search is deferred."
 core = false
 
 [[ability]]
 id = "menu-navbar-search"
 upstream = "menu navbar search"
-status = "planned"
+status = "diverged"
+reason = "Custom GET and POST search forms accept same-origin actions. POST requires a CSRF token. Client-side sidebar menu search is deferred."
 core = false
 
 [[ability]]
@@ -284,61 +318,71 @@ core = false
 [[ability]]
 id = "assets-core-asset-resolution"
 upstream = "assets core asset resolution"
-status = "planned"
+status = "covered"
+tests = ["conformance_test.go::TestPHPAssets"]
 core = true
 
 [[ability]]
 id = "assets-distribution-version"
 upstream = "assets distribution version"
-status = "planned"
+status = "covered"
+tests = ["conformance_test.go::TestPHPAssets"]
 core = true
 
 [[ability]]
 id = "assets-rtl-selection"
 upstream = "assets rtl selection"
-status = "planned"
+status = "covered"
+tests = ["conformance_test.go::TestPHPAssets"]
 core = true
 
 [[ability]]
 id = "assets-local-cdn-fallback"
 upstream = "assets local cdn fallback"
-status = "planned"
+status = "covered"
+tests = ["conformance_test.go::TestPHPAssets"]
 core = true
 
 [[ability]]
 id = "assets-plugin-presets"
 upstream = "assets plugin presets"
-status = "planned"
+status = "covered"
+tests = ["assets_test.go::TestAssetPresets"]
 core = true
 
 [[ability]]
 id = "assets-plugin-activation"
 upstream = "assets plugin activation"
-status = "planned"
+status = "diverged"
+reason = "Pages pass explicit Inherit, Enable or Disable overrides instead of PHP Blade section strings."
 core = true
 
 [[ability]]
 id = "assets-plugin-file-order"
 upstream = "assets plugin file order"
-status = "planned"
+status = "covered"
+tests = ["conformance_test.go::TestPHPAssets"]
 core = true
 
 [[ability]]
 id = "assets-plugin-type"
 upstream = "assets plugin type"
-status = "planned"
+status = "covered"
+tests = ["conformance_test.go::TestPHPAssets"]
 core = true
 
 [[ability]]
 id = "assets-plugin-defer"
 upstream = "assets plugin defer"
-status = "planned"
+status = "covered"
+tests = ["conformance_test.go::TestPHPAssets"]
 core = true
 
 [[ability]]
 id = "assets-plugin-url-resolution"
 upstream = "assets plugin url resolution"
-status = "planned"
+status = "diverged"
+reason = "Only HTTPS and rooted asset URLs are emitted. Protocol-relative references are upgraded to HTTPS and invalid paths or URLs are omitted."
 core = true
 
 [[ability]]
@@ -368,19 +412,22 @@ core = false
 [[ability]]
 id = "integration-provider-registration"
 upstream = "integration provider registration"
-status = "planned"
+status = "covered"
+tests = ["laravel/package_test.go::TestLaravelDashboard"]
 core = true
 
 [[ability]]
 id = "integration-embedded-views"
 upstream = "integration embedded views"
-status = "planned"
+status = "covered"
+tests = ["views_test.go::TestDashboardSlotsAndOverrides"]
 core = true
 
 [[ability]]
 id = "integration-accessible-icon-markup"
 upstream = "integration accessible icon markup"
-status = "planned"
+status = "diverged"
+reason = "Menu names resolve to decorative SVGs from the application icon registry."
 core = true
 
 [[ability]]
@@ -554,7 +601,8 @@ core = false
 [[ability]]
 id = "component-widget-card"
 upstream = "Blade component widget/card"
-status = "planned"
+status = "diverged"
+reason = "The Go card offers a title and body slot. The PHP card widget options and scripts are deferred."
 core = false
 
 [[ability]]
@@ -674,31 +722,36 @@ core = false
 [[ability]]
 id = "view-auth-login"
 upstream = "Blade view auth/login"
-status = "planned"
+status = "diverged"
+reason = "The fields and shell classes match the PHP forms. The Go templates take application-owned rooted actions and tokens and use a shared accessible form layout."
 core = false
 
 [[ability]]
 id = "view-auth-passwords-confirm"
 upstream = "Blade view auth/passwords/confirm"
-status = "planned"
+status = "diverged"
+reason = "The fields and shell classes match the PHP forms. The Go templates take application-owned rooted actions and tokens and use a shared accessible form layout."
 core = false
 
 [[ability]]
 id = "view-auth-passwords-email"
 upstream = "Blade view auth/passwords/email"
-status = "planned"
+status = "diverged"
+reason = "The fields and shell classes match the PHP forms. The Go templates take application-owned rooted actions and tokens and use a shared accessible form layout."
 core = false
 
 [[ability]]
 id = "view-auth-passwords-reset"
 upstream = "Blade view auth/passwords/reset"
-status = "planned"
+status = "diverged"
+reason = "The fields and shell classes match the PHP forms. The Go templates take application-owned rooted actions and tokens and use a shared accessible form layout."
 core = false
 
 [[ability]]
 id = "view-auth-register"
 upstream = "Blade view auth/register"
-status = "planned"
+status = "diverged"
+reason = "The fields and shell classes match the PHP forms. The Go templates take application-owned rooted actions and tokens and use a shared accessible form layout."
 core = false
 
 [[ability]]
@@ -710,7 +763,8 @@ core = false
 [[ability]]
 id = "view-auth-verify"
 upstream = "Blade view auth/verify"
-status = "planned"
+status = "diverged"
+reason = "The fields and shell classes match the PHP forms. The Go templates take application-owned rooted actions and tokens and use a shared accessible form layout."
 core = false
 
 [[ability]]
@@ -764,19 +818,22 @@ core = false
 [[ability]]
 id = "config-title"
 upstream = "adminlte.title"
-status = "planned"
+status = "covered"
+tests = ["views_test.go::TestLayoutLabels"]
 core = false
 
 [[ability]]
 id = "config-title-prefix"
 upstream = "adminlte.title_prefix"
-status = "planned"
+status = "covered"
+tests = ["views_test.go::TestLayoutLabels"]
 core = false
 
 [[ability]]
 id = "config-title-postfix"
 upstream = "adminlte.title_postfix"
-status = "planned"
+status = "covered"
+tests = ["views_test.go::TestLayoutLabels"]
 core = false
 
 [[ability]]
@@ -794,13 +851,15 @@ core = false
 [[ability]]
 id = "config-logo"
 upstream = "adminlte.logo"
-status = "planned"
+status = "diverged"
+reason = "PHP brand HTML becomes plain text in the Go configuration. Applications can override the brand view to use trusted markup."
 core = false
 
 [[ability]]
 id = "config-logo-img"
 upstream = "adminlte.logo_img"
-status = "planned"
+status = "covered"
+tests = ["views_test.go::TestViewEscaping"]
 core = false
 
 [[ability]]
@@ -824,7 +883,8 @@ core = false
 [[ability]]
 id = "config-logo-img-alt"
 upstream = "adminlte.logo_img_alt"
-status = "planned"
+status = "covered"
+tests = ["views_test.go::TestViewEscaping"]
 core = false
 
 [[ability]]
@@ -836,7 +896,8 @@ core = false
 [[ability]]
 id = "config-preloader"
 upstream = "adminlte.preloader"
-status = "planned"
+status = "diverged"
+reason = "A plain-text loading status is shown with the theme initializer. PHP custom and full-screen preloader views are deferred."
 core = false
 
 [[ability]]
@@ -932,7 +993,8 @@ core = false
 [[ability]]
 id = "config-assets"
 upstream = "adminlte.assets"
-status = "planned"
+status = "covered"
+tests = ["assets_test.go::TestAssetManifest"]
 core = false
 
 [[ability]]
@@ -962,7 +1024,8 @@ core = false
 [[ability]]
 id = "config-color-mode"
 upstream = "adminlte.color_mode"
-status = "planned"
+status = "diverged"
+reason = "Static authored or OS color mode replaces browser-storage and server persistence."
 core = false
 
 [[ability]]
@@ -974,49 +1037,57 @@ core = false
 [[ability]]
 id = "config-rtl"
 upstream = "adminlte.rtl"
-status = "planned"
+status = "covered"
+tests = ["conformance_test.go::TestPHPLayout"]
 core = false
 
 [[ability]]
 id = "config-print"
 upstream = "adminlte.print"
-status = "planned"
+status = "covered"
+tests = ["conformance_test.go::TestPHPLayout"]
 core = false
 
 [[ability]]
 id = "config-layout-topnav"
 upstream = "adminlte.layout_topnav"
-status = "planned"
+status = "covered"
+tests = ["conformance_test.go::TestPHPLayout"]
 core = false
 
 [[ability]]
 id = "config-layout-fixed-sidebar"
 upstream = "adminlte.layout_fixed_sidebar"
-status = "planned"
+status = "covered"
+tests = ["conformance_test.go::TestPHPLayout"]
 core = false
 
 [[ability]]
 id = "config-layout-fixed-navbar"
 upstream = "adminlte.layout_fixed_navbar"
-status = "planned"
+status = "covered"
+tests = ["conformance_test.go::TestPHPLayout"]
 core = false
 
 [[ability]]
 id = "config-layout-fixed-footer"
 upstream = "adminlte.layout_fixed_footer"
-status = "planned"
+status = "covered"
+tests = ["conformance_test.go::TestPHPLayout"]
 core = false
 
 [[ability]]
 id = "config-layout-compact"
 upstream = "adminlte.layout_compact"
-status = "planned"
+status = "covered"
+tests = ["conformance_test.go::TestPHPLayout"]
 core = false
 
 [[ability]]
 id = "config-classes-body"
 upstream = "adminlte.classes_body"
-status = "planned"
+status = "covered"
+tests = ["conformance_test.go::TestPHPLayout"]
 core = false
 
 [[ability]]
@@ -1034,13 +1105,15 @@ core = false
 [[ability]]
 id = "config-classes-wrapper"
 upstream = "adminlte.classes_wrapper"
-status = "planned"
+status = "covered"
+tests = ["conformance_test.go::TestPHPLayout"]
 core = false
 
 [[ability]]
 id = "config-classes-content-wrapper"
 upstream = "adminlte.classes_content_wrapper"
-status = "planned"
+status = "covered"
+tests = ["conformance_test.go::TestPHPLayout"]
 core = false
 
 [[ability]]
@@ -1100,7 +1173,8 @@ core = false
 [[ability]]
 id = "config-classes-topnav-container"
 upstream = "adminlte.classes_topnav_container"
-status = "planned"
+status = "covered"
+tests = ["views_test.go::TestDashboardSlotsAndOverrides"]
 core = false
 
 [[ability]]
@@ -1112,19 +1186,22 @@ core = false
 [[ability]]
 id = "config-sidebar-mini"
 upstream = "adminlte.sidebar_mini"
-status = "planned"
+status = "covered"
+tests = ["conformance_test.go::TestPHPLayout"]
 core = false
 
 [[ability]]
 id = "config-sidebar-collapse"
 upstream = "adminlte.sidebar_collapse"
-status = "planned"
+status = "covered"
+tests = ["conformance_test.go::TestPHPLayout"]
 core = false
 
 [[ability]]
 id = "config-sidebar-without-hover"
 upstream = "adminlte.sidebar_without_hover"
-status = "planned"
+status = "covered"
+tests = ["conformance_test.go::TestPHPLayout"]
 core = false
 
 [[ability]]
@@ -1136,7 +1213,8 @@ core = false
 [[ability]]
 id = "config-sidebar-expand"
 upstream = "adminlte.sidebar_expand"
-status = "planned"
+status = "covered"
+tests = ["conformance_test.go::TestPHPLayout"]
 core = false
 
 [[ability]]
@@ -1178,25 +1256,29 @@ core = false
 [[ability]]
 id = "config-sidebar-nav-aria-label"
 upstream = "adminlte.sidebar_nav_aria_label"
-status = "planned"
+status = "covered"
+tests = ["views_test.go::TestLayoutLabels"]
 core = false
 
 [[ability]]
 id = "config-sidebar-nav-compact"
 upstream = "adminlte.sidebar_nav_compact"
-status = "planned"
+status = "covered"
+tests = ["conformance_test.go::TestPHPLayout"]
 core = false
 
 [[ability]]
 id = "config-sidebar-nav-indent"
 upstream = "adminlte.sidebar_nav_indent"
-status = "planned"
+status = "covered"
+tests = ["conformance_test.go::TestPHPLayout"]
 core = false
 
 [[ability]]
 id = "config-sidebar-nav-pills"
 upstream = "adminlte.sidebar_nav_pills"
-status = "planned"
+status = "covered"
+tests = ["conformance_test.go::TestPHPLayout"]
 core = false
 
 [[ability]]
@@ -1334,19 +1416,22 @@ core = false
 [[ability]]
 id = "config-menu"
 upstream = "adminlte.menu"
-status = "planned"
+status = "diverged"
+reason = "The Go menu reads typed declarations or PHP-shaped JSON. Applications compile it per request and edit declarations directly instead of dispatching BuildingMenu."
 core = false
 
 [[ability]]
 id = "config-filters"
 upstream = "adminlte.filters"
-status = "planned"
+status = "diverged"
+reason = "Go functions transform menu declarations. The standard pipeline uses a fixed order and enforces authorization before and after custom filters."
 core = false
 
 [[ability]]
 id = "config-plugins"
 upstream = "adminlte.plugins"
-status = "planned"
+status = "diverged"
+reason = "Plugins are ordered Go values with typed per-page activation. Core URLs are supplied through the embedded presets or app overrides."
 core = false
 
 [[ability]]
@@ -1358,7 +1443,8 @@ core = false
 [[ability]]
 id = "config-livewire"
 upstream = "adminlte.livewire"
-status = "planned"
+status = "diverged"
+reason = "PHP Livewire runtime configuration has no equivalent in GoBlade."
 core = false
 
 [[ability]]
@@ -1442,5 +1528,6 @@ core = false
 [[ability]]
 id = "auth-form-fields"
 upstream = "Field names, types and shell classes of six PHP authentication forms"
-status = "planned"
+status = "covered"
+tests = ["auth_test.go::TestAuthEscapingAndValidation"]
 core = false

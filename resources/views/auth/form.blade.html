@@ -1,0 +1,49 @@
+@extends('adminlte::master')
+
+@section('title')
+{{ adminlte_auth(adminlte_auth_form ?? nil).Title }}
+@endsection
+
+@section('body')
+@let(form := adminlte_auth(adminlte_auth_form ?? nil))
+<main class="{{ form.Box }}">
+  <h1 class="login-logo">{{ brand ?? 'AdminLTE' }}</h1>
+  <div class="card card-outline card-primary">
+    <div class="card-body login-card-body">
+      <form method="post" action="{{ form.Action }}">
+        @foreach(field in form.Fields)
+          @if(field.Kind == 'hidden')
+            <input type="hidden" name="{{ field.Name }}" value="{{ field.Value }}">
+          @elseif(field.Kind == 'checkbox')
+            <div class="form-check mb-3">
+              <input class="form-check-input" type="checkbox" name="{{ field.Name }}" id="{{ field.Name }}" value="1" @if(form.Remember) checked @endif @if(field.Error != '') aria-invalid="true" aria-describedby="{{ field.Name }}-error" @endif>
+              <label class="form-check-label" for="{{ field.Name }}">{{ field.Label }}</label>
+              @if(field.Error != '')
+                <p id="{{ field.Name }}-error" class="invalid-feedback d-block" role="alert">{{ field.Error }}</p>
+              @endif
+            </div>
+          @else
+            <div class="mb-3">
+              <label class="form-label" for="{{ field.Name }}">{{ field.Label }}</label>
+              <input type="{{ field.Kind }}" name="{{ field.Name }}" id="{{ field.Name }}" autocomplete="{{ field.Autocomplete }}" class="form-control @if((field.Error ?? '') != '') is-invalid @endif" @if(field.Kind != 'password') value="{{ field.Value }}" @endif @if((field.Error ?? '') != '') aria-invalid="true" aria-describedby="{{ field.Name }}-error" @endif required>
+              @if((field.Error ?? '') != '')
+                <p id="{{ field.Name }}-error" class="invalid-feedback" role="alert">{{ field.Error }}</p>
+              @endif
+            </div>
+          @endif
+        @endforeach
+        <button type="submit" class="btn btn-primary">{{ form.Title }}</button>
+      </form>
+    </div>
+  </div>
+</main>
+@endsection
+
+@section('adminlte_css')
+  @stack('css')
+  @yield('css')
+@endsection
+@section('adminlte_js')
+  @stack('js')
+  @yield('js')
+@endsection

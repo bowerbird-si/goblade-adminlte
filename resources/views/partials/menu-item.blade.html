@@ -1,0 +1,24 @@
+@if(item.Header)
+  <li class="nav-header">{{ item.Text }}</li>
+@elseif(len(item.Children) > 0)
+  <li class="nav-item {{ item.SubmenuClass }}">
+    <a href="#" class="nav-link {{ item.Class }}"{{ adminlte_data(item.Data) }}>
+      @include('adminlte::partials.nav-icon', {item: item})
+      <p>{{ item.Text }} <span class="nav-arrow" aria-hidden="true">›</span></p>
+    </a>
+    <ul class="nav nav-treeview">
+      @foreach(child in item.Children)
+        @include('adminlte::partials.menu-item', {item: child})
+      @endforeach
+    </ul>
+  </li>
+@elseif(item.Search != nil)
+  <li class="nav-item">@include('adminlte::partials.search', {item: item})</li>
+@else
+  <li class="nav-item">
+    <a href="{{ adminlte_url(item.Href) != '' ? adminlte_url(item.Href) : '#' }}" class="nav-link {{ item.Class }}"@if(item.Active) aria-current="page"@endif(){{ adminlte_data(item.Data) }}>
+      @include('adminlte::partials.nav-icon', {item: item})
+      <p>{{ item.Text }} @if(item.Badge != '')<span class="nav-badge badge text-bg-{{ adminlte_badge(item.BadgeColor) }}">{{ item.Badge }}</span>@endif</p>
+    </a>
+  </li>
+@endif

@@ -1,0 +1,4 @@
+@foreach(asset in assets)
+  @let(src := adminlte_manifest_url(asset.URL, asset.Integrity, asset.CrossOrigin))
+  @if(src != '')<script src="{{ src }}"@if(asset.Defer) defer @endif{{ adminlte_metadata(asset.Integrity, asset.CrossOrigin) }}></script>@endif
+@endforeach

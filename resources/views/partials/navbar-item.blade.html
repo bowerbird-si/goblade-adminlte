@@ -1,0 +1,35 @@
+@if(item.Search != nil)
+  <li class="nav-item">@include('adminlte::partials.search', {item: item})</li>
+@elseif(len(item.Children) > 0)
+  @if(nested ?? false)
+    <li>
+      <details>
+        <summary class="dropdown-item {{ item.Class }}"{{ adminlte_data(item.Data) }}>
+          @include('adminlte::partials.nav-link-label', { item: item })
+        </summary>
+        <ul class="list-unstyled ps-3">
+          @foreach(child in item.Children)
+            @include('adminlte::partials.navbar-item', { item: child, nested: true })
+          @endforeach
+        </ul>
+      </details>
+    </li>
+  @else
+    <li class="nav-item dropdown">
+      <button type="button" class="nav-link dropdown-toggle {{ item.Class }}" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false"{{ adminlte_data(item.Data) }}>
+        @include('adminlte::partials.nav-link-label', { item: item })
+      </button>
+      <ul class="dropdown-menu">
+        @foreach(child in item.Children)
+          @include('adminlte::partials.navbar-item', { item: child, nested: true })
+        @endforeach
+      </ul>
+    </li>
+  @endif
+@else
+  <li class="nav-item">
+    <a href="{{ adminlte_url(item.Href) != '' ? adminlte_url(item.Href) : '#' }}" class="@if(nested ?? false)dropdown-item @else nav-link @endif {{ item.Class }}" @if(item.Active) aria-current="page" @endif(){{ adminlte_data(item.Data) }}>
+      @include('adminlte::partials.nav-link-label', { item: item })
+    </a>
+  </li>
+@endif

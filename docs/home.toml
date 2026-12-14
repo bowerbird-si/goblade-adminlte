@@ -1,0 +1,36 @@
+tagline = "AdminLTE 4 dashboard layouts and menus for GoBlade."
+lead = "Render a sidebar or top-navigation shell, build a menu with request-specific permissions, and select local or CDN assets per page. The Go conformance tests replay 30 fixtures from Laravel-AdminLTE 4.1.0."
+install = "go get github.com/bowerbird-si/goblade-adminlte"
+
+[[feature]]
+title = "Blade layouts"
+text = "Extend the embedded page and use slots for the navbar, main content, footer and asset stacks."
+
+[[feature]]
+title = "Request-local menus"
+text = "Resolve active links, named routes and authorization for each request."
+
+[[feature]]
+title = "Core assets and plugins"
+text = "Choose local or CDN locations, load right-to-left styles and enable plugins per page."
+
+[[feature]]
+title = "Auth views"
+text = "Render six form layouts with application-owned actions and tokens."
+
+[[example]]
+title = "Extend the dashboard"
+lang = "blade"
+code = '''
+@extends('adminlte::page')
+@section('title', 'Reports')
+@section('content')<h1>Weekly reports</h1>@endsection
+'''
+
+[[example]]
+title = "Mark the active link"
+lang = "go"
+code = '''
+menu := adminlte.MenuBuilder{{Text: "Weekly", URL: "/reports"}}
+compiled := menu.Compile("/reports", false, adminlte.Bindings{})
+'''

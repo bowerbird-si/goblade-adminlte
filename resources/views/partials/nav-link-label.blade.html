@@ -1,0 +1,5 @@
+@include('adminlte::partials.nav-icon', {item: item})
+{{ item.Text }}
+@if(item.Badge != '')
+  <span class="nav-badge badge text-bg-{{ adminlte_badge(item.BadgeColor) }}">{{ item.Badge }}</span>
+@endif
