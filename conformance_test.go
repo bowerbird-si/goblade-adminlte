@@ -157,9 +157,13 @@ func layoutOutcome(t *testing.T, c fixtureCase) any {
 	root, body := findNode(page, "html", ""), findNode(page, "body", "")
 	wrapper := findNode(page, "div", "app-wrapper")
 	content := findNode(page, "main", "app-main")
-	nav := findNode(page, "ul", "sidebar-menu")
+	sidebar := findNode(page, "aside", "app-sidebar")
 	navClasses := layout.SidebarNavClasses
-	if nav != nil {
+	if sidebar != nil {
+		nav := findNode(sidebar, "ul", "")
+		if nav == nil {
+			t.Fatal("sidebar mode missing navigation <ul> inside <aside class=\"app-sidebar\">")
+		}
 		navClasses = attr(nav, "class")
 	}
 	var htmlAttrs []string

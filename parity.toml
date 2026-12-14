@@ -1529,5 +1529,5 @@ core = false
 id = "auth-form-fields"
 upstream = "Field names, types and shell classes of six PHP authentication forms"
 status = "covered"
-tests = ["auth_test.go::TestAuthEscapingAndValidation"]
+tests = ["conformance_test.go::TestPHPAuth", "auth_test.go::TestAuthEscapingAndValidation"]
 core = false

@@ -41,3 +41,17 @@ func ExampleAuthConfig_Form() {
 	// <nil> <nil>
 	// true
 }
+
+func ExampleParseMenu() {
+	builder, err := adminlte.ParseMenu([]byte(`[{"text":"Reports","url":"/reports","label":"New"}]`))
+	compiled := builder.Compile("/reports", false, adminlte.Bindings{})
+	fmt.Println(err, len(compiled.Items()), compiled.Items()[0].Active, compiled.Items()[0].Badge)
+	// Output: <nil> 1 true New
+}
+
+func ExampleAssetConfig_Resolve() {
+	cfg := adminlte.DefaultAssetConfig()
+	url := cfg.Resolve("adminlte_css", false, "", adminlte.AssetHost{})
+	fmt.Println(strings.HasPrefix(url.String(), "https://"))
+	// Output: true
+}

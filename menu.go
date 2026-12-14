@@ -417,9 +417,13 @@ func (c *menuCompiler) entry(item MenuItem, depth int) (Entry, bool) {
 			submenuClass = "menu-open"
 		}
 	}
+	badge := ""
+	if item.Badge != "" {
+		badge = c.bindings.text(item.Badge)
+	}
 	return Entry{
 		Key: item.Key, Text: c.bindings.text(item.Text), Header: item.Header,
-		Badge: c.bindings.text(item.Badge), BadgeColor: badgeColor(item.BadgeColor),
+		Badge: badge, BadgeColor: badgeColor(item.BadgeColor),
 		Href: href, Active: active, Class: class, SubmenuClass: submenuClass,
 		Children: children, Data: dataAttributes(item.Data), Icon: item.Icon,
 		Search: search, iconRenderer: c.bindings.Icon, nav: nav, sidebar: sidebar,

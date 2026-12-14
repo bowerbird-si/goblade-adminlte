@@ -125,3 +125,21 @@ func TestNilAndStandaloneRequest(t *testing.T) {
 		}
 	}
 }
+
+func ExamplePackage() {
+	_ = adminltelaravel.Package(blade.WithFS(fstest.MapFS{}))
+	// Output:
+}
+
+func ExampleBladeOption() {
+	_ = blade.Package(blade.WithFS(fstest.MapFS{}), adminltelaravel.BladeOption())
+	// Output:
+}
+
+func ExampleCompileMenu() {
+	req := web.NewRequest(httptest.NewRequest(http.MethodGet, "http://localhost/reports", nil))
+	menu := adminlte.MenuBuilder{{Text: "Reports", URL: "/reports"}}
+	compiled := adminltelaravel.CompileMenu(req, menu, false, nil, adminlte.Bindings{})
+	fmt.Println(len(compiled.Items()), compiled.Items()[0].Active)
+	// Output: 1 true
+}

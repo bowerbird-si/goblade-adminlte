@@ -101,7 +101,8 @@ func (c AuthConfig) Form() (AuthForm, error) {
 	return f, nil
 }
 
-// WithOld returns a copy with the old name, email and remember input restored.
+// WithOld returns a copy with the old name, email and remember input restored,
+// matching Laravel's old() helper in the PHP authentication views.
 func (f AuthForm) WithOld(name, email string, remember bool) AuthForm {
 	f.fields = slices.Clone(f.fields)
 	for i, field := range f.fields {

@@ -82,7 +82,7 @@ Use [Getting started](docs/getting-started.md) for standalone GoBlade or [Larave
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-24 tests · 30 PHP fixtures · 2 fuzz targets (counted by `kit readme`)
+30 tests · 30 PHP fixtures · 2 fuzz targets (counted by `kit readme`)
 <!-- /kit:counts -->
 
 <!-- kit:related -->

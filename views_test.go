@@ -54,18 +54,39 @@ func TestDashboardSlotsAndOverrides(t *testing.T) {
 }
 
 func TestSidebarBreakpoints(t *testing.T) {
-	for name, width := range map[string]int{"sm": 576, "md": 768, "lg": 0, "xl": 1200, "xxl": 1400, "unknown": 0} {
+	for _, tc := range []struct {
+		input     string
+		wantClass string
+		wantWidth string
+	}{
+		{"sm", "sidebar-expand-sm", "575.98"},
+		{"md", "sidebar-expand-md", "767.98"},
+		{" MD ", "sidebar-expand-md", "767.98"},
+		{"lg", "sidebar-expand-lg", ""},
+		{"xl", "sidebar-expand-xl", "1199.98"},
+		{"xxl", "sidebar-expand-xxl", "1399.98"},
+		{"unknown", "sidebar-expand-lg", ""},
+	} {
 		l := DefaultLayout()
-		l.SidebarExpand = name
+		l.SidebarExpand = tc.input
 		l.SidebarPills = true
 		page := render(t, "adminlte::page", object{"layout": l.View("en")})
-		want := ""
-		if width > 0 {
-			want = fmt.Sprint(width)
+		if bodyClass := attr(findNode(page, "body", ""), "class"); !strings.Contains(bodyClass, tc.wantClass) {
+			t.Fatalf("%q body class = %q, want %q", tc.input, bodyClass, tc.wantClass)
 		}
-		if got := attr(findNode(page, "aside", "app-sidebar"), "data-sidebar-breakpoint"); got != want {
-			t.Fatalf("%s width: got %s want %s", name, got, want)
+		if got := attr(findNode(page, "aside", "app-sidebar"), "data-sidebar-breakpoint"); got != tc.wantWidth {
+			t.Fatalf("%q width: got %q want %q", tc.input, got, tc.wantWidth)
 		}
+	}
+}
+
+func TestEmptyBadgeNotTranslated(t *testing.T) {
+	menu := MenuBuilder{{Text: "Reports", URL: "/reports"}}
+	items := menu.Compile("/", false, Bindings{
+		Translate: func(s string) string { return "[" + s + "]" },
+	}).Items()
+	if len(items) != 1 || items[0].Text != "[Reports]" || items[0].Badge != "" {
+		t.Fatalf("items = %+v, want Text=[Reports] Badge=\"\"", items)
 	}
 }
 

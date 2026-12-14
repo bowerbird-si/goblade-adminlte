@@ -91,8 +91,9 @@ type LayoutView struct {
 	PaletteContrast string
 	// Print contains the ordered and allowlisted print modes.
 	Print string
-	// SidebarBreakpoint is a nondefault sidebar width in CSS pixels.
-	SidebarBreakpoint int
+	// SidebarBreakpoint is a nondefault sidebar width in CSS pixels (for example "767.98"),
+	// matching PHP Laravel-AdminLTE v4.1.0's data-sidebar-breakpoint attribute.
+	SidebarBreakpoint string
 	// SidebarNavClasses contains the sidebar navigation classes.
 	SidebarNavClasses string
 }
@@ -111,10 +112,17 @@ func (l Layout) ViewWithAssets(locale string, assets AssetConfig) LayoutView {
 	if l.RTL != nil {
 		rtl = *l.RTL
 	}
-	width, ok := map[string]int{"sm": 576, "md": 768, "lg": 0, "xl": 1200, "xxl": 1400}[l.SidebarExpand]
-	expand := l.SidebarExpand
+	expand := strings.ToLower(strings.TrimSpace(l.SidebarExpand))
+	width, ok := map[string]string{
+		"sm":  "575.98",
+		"md":  "767.98",
+		"lg":  "",
+		"xl":  "1199.98",
+		"xxl": "1399.98",
+	}[expand]
 	if !ok {
 		expand = "lg"
+		width = ""
 	}
 	var classes []string
 	add := func(enabled bool, class string) {
