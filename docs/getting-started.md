@@ -2,7 +2,7 @@
 
 Install goblade-adminlte, register its embedded views, and render a dashboard with a sidebar and a highlighted report link.
 
-Use Go 1.27 or later. The package uses GoBlade 0.8 and supports Laravel for Go 0.3 through its optional adapter.
+Use Go 1.27 or later. The package uses GoBlade 0.9 and supports Laravel for Go 0.4 through its optional adapter.
 
 ```shellscript
 go get github.com/bowerbird-si/goblade-adminlte
